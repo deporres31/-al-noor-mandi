@@ -1,0 +1,132 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.contact-info-card {
+  background-color: var(--bg-charcoal-card);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  box-shadow: var(--shadow-card);
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 0.45rem;
+}
+
+.contact-block p {
+  color: var(--cream-secondary);
+  font-size: 0.95rem;
+}
+
+.contact-link {
+  color: var(--cream-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-border);
+  text-underline-offset: 4px;
+}
+
+.contact-link:hover {
+  color: var(--gold-light);
+}
+
+.hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--cream-secondary);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hours-time {
+  color: var(--cream-primary);
+  font-weight: 600;
+}
+
+.map-placeholder {
+  position: relative;
+  min-height: 320px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gold-border);
+  background-color: #161412;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.map-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.map-pin-card {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+  text-align: center;
+  background-color: rgba(26, 24, 22, 0.94);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.map-pin-icon {
+  font-size: 2rem;
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.map-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--cream-primary);
+  margin-bottom: 0.35rem;
+}
+
+.map-address {
+  font-size: 0.88rem;
+  color: var(--cream-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.map-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-border);
+  background-color: var(--gold-muted);
+  color: var(--gold-light);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
