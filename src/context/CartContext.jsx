@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { CartContext } from './cartContextObject';
 
-const CartContext = createContext(null);
 const STORAGE_KEY = 'al-noor-mandi-cart-v1';
 
 export function CartProvider({ children }) {
@@ -72,12 +72,4 @@ export function CartProvider({ children }) {
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
-
-export function useCart() {
-  const ctx = useContext(CartContext);
-  if (!ctx) {
-    throw new Error('useCart must be used within a CartProvider');
-  }
-  return ctx;
 }

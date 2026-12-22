@@ -193,17 +193,8 @@
   color: var(--gold-light);
 }
 
-.btn-whatsapp {
+.cart-checkout-btn {
   width: 100%;
-  background-color: #25d366;
-  color: #0d1b12;
-  font-weight: 700;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.24);
-}
-
-.btn-whatsapp:hover {
-  background-color: #36e276;
-  transform: translateY(-1px);
 }
 
 .cart-clear-btn {

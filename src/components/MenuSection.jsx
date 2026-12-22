@@ -1,16 +1,18 @@
 import { useMemo, useState } from 'react';
-import { MENU_CATEGORIES, MENU_ITEMS } from '../data/menuData';
-import { useCart } from '../context/CartContext';
+import { MENU_CATEGORIES } from '../data/menuData';
+import { getMenuItems } from '../services/menuService';
+import { useCart } from '../context/useCart';
 import './MenuSection.css';
 
 export default function MenuSection() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [menuItems] = useState(() => getMenuItems());
   const { items, addItem, updateQuantity } = useCart();
 
   const filteredItems = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return MENU_ITEMS.filter((item) => {
+    return menuItems.filter((item) => {
       const matchesCategory =
         selectedCategory === 'All' || item.category === selectedCategory;
       const matchesSearch =
@@ -20,7 +22,7 @@ export default function MenuSection() {
         item.category.toLowerCase().includes(query);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [menuItems, selectedCategory, searchQuery]);
 
   const getItemQuantity = (id) => {
     const found = items.find((cartItem) => cartItem.id === id);
@@ -130,7 +132,9 @@ export default function MenuSection() {
                     <div className="menu-card-footer">
                       <span className="menu-card-portion">{dish.portion}</span>
 
-                      {qty === 0 ? (
+                      {dish.available === false ? (
+                        <span className="menu-card-unavailable">Unavailable</span>
+                      ) : qty === 0 ? (
                         <button
                           type="button"
                           className="btn-add-cart"

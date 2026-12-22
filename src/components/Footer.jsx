@@ -3,7 +3,7 @@ import './Footer.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Footer() {
+export default function Footer({ onNavigateAdmin }) {
   const year = CURRENT_YEAR;
 
   return (
@@ -27,6 +27,9 @@ export default function Footer() {
               <a href="#menu">Menu</a>
             </li>
             <li>
+              <a href="#track-order">Track Order</a>
+            </li>
+            <li>
               <a href="#about">About</a>
             </li>
             <li>
@@ -34,6 +37,19 @@ export default function Footer() {
             </li>
             <li>
               <a href="#contact">Contact</a>
+            </li>
+            <li>
+              <a
+                href="/admin"
+                onClick={(e) => {
+                  if (onNavigateAdmin) {
+                    e.preventDefault();
+                    onNavigateAdmin();
+                  }
+                }}
+              >
+                Admin Demo
+              </a>
             </li>
           </ul>
         </div>

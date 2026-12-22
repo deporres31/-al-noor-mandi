@@ -1,0 +1,393 @@
+.tracking-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--bg-charcoal-card);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.tracking-lookup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tracking-input {
+  flex: 1;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-border);
+  background-color: var(--bg-charcoal);
+  color: var(--cream-primary);
+  font-size: 0.95rem;
+}
+
+.tracking-input::placeholder {
+  color: var(--cream-muted);
+}
+
+.tracking-input:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px var(--gold-muted);
+}
+
+.tracking-input--error {
+  border-color: var(--danger);
+}
+
+.tracking-submit-btn {
+  white-space: nowrap;
+}
+
+.tracking-error {
+  color: var(--danger);
+  font-size: 0.86rem;
+}
+
+.tracking-recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.tracking-recent-label {
+  font-size: 0.82rem;
+  color: var(--cream-muted);
+}
+
+.tracking-recent-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tracking-recent-pill {
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: var(--bg-charcoal);
+  color: var(--cream-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.tracking-recent-pill:hover,
+.tracking-recent-pill.is-active {
+  border-color: var(--gold-primary);
+  background-color: var(--gold-muted);
+  color: var(--gold-light);
+}
+
+.tracking-result {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tracking-result-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.tracking-demo-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.25rem;
+}
+
+.tracking-order-id {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--cream-primary);
+  line-height: 1.1;
+}
+
+.tracking-order-time {
+  font-size: 0.84rem;
+  color: var(--cream-muted);
+  margin-top: 0.25rem;
+}
+
+.tracking-status-badge {
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.tracking-status-badge.tone-gold {
+  background-color: var(--gold-muted);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-light);
+}
+
+.tracking-status-badge.tone-success {
+  background-color: rgba(76, 175, 125, 0.18);
+  border: 1px solid rgba(76, 175, 125, 0.45);
+  color: #7ee0ab;
+}
+
+.tracking-status-badge.tone-danger {
+  background-color: rgba(224, 108, 101, 0.16);
+  border: 1px solid rgba(224, 108, 101, 0.45);
+  color: #f29b96;
+}
+
+.tracking-status-badge.tone-muted {
+  background-color: rgba(166, 156, 139, 0.16);
+  border: 1px solid rgba(166, 156, 139, 0.4);
+  color: var(--cream-secondary);
+}
+
+.tracking-status-desc {
+  font-size: 0.94rem;
+  color: var(--cream-secondary);
+}
+
+.tracking-terminal-alert {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+
+.tracking-terminal-alert.tone-danger {
+  background-color: rgba(224, 108, 101, 0.12);
+  border: 1px solid rgba(224, 108, 101, 0.35);
+  color: #f5b3af;
+}
+
+.tracking-terminal-alert.tone-muted {
+  background-color: rgba(166, 156, 139, 0.12);
+  border: 1px solid rgba(166, 156, 139, 0.3);
+  color: var(--cream-secondary);
+}
+
+.tracking-stepper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.tracking-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-charcoal);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tracking-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--cream-muted);
+}
+
+.tracking-step-label {
+  font-size: 0.88rem;
+  color: var(--cream-muted);
+  font-weight: 500;
+}
+
+.tracking-step.is-completed {
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.tracking-step.is-completed .tracking-step-dot {
+  background-color: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #141210;
+}
+
+.tracking-step.is-completed .tracking-step-label {
+  color: var(--cream-secondary);
+}
+
+.tracking-step.is-current {
+  border-color: var(--gold-primary);
+  background-color: var(--gold-muted);
+}
+
+.tracking-step.is-current .tracking-step-dot {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
+  color: #141210;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+}
+
+.tracking-step.is-current .tracking-step-label {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.tracking-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.tracking-info-box {
+  padding: 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-charcoal);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tracking-box-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.tracking-info-rows,
+.tracking-items-list,
+.tracking-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tracking-info-row,
+.tracking-item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--cream-secondary);
+}
+
+.tracking-info-row span:first-child {
+  color: var(--cream-muted);
+}
+
+.tracking-items-list {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tracking-total-final {
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+  color: var(--gold-light);
+  font-size: 1rem;
+}
+
+.tracking-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tracking-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tracking-demo-controls-label {
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+}
+
+.tracking-sim-btn {
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-border);
+  background-color: var(--gold-muted);
+  color: var(--gold-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast);
+}
+
+.tracking-sim-btn:hover {
+  background-color: rgba(212, 175, 55, 0.28);
+}
+
+.tracking-sim-btn--muted {
+  border-color: rgba(166, 156, 139, 0.35);
+  background-color: rgba(166, 156, 139, 0.12);
+  color: var(--cream-secondary);
+}
+
+.tracking-sim-btn--danger {
+  border-color: rgba(224, 108, 101, 0.4);
+  background-color: rgba(224, 108, 101, 0.12);
+  color: #f29b96;
+}
+
+.tracking-empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--cream-secondary);
+  font-size: 0.94rem;
+}
+
+@media (min-width: 640px) {
+  .tracking-card {
+    padding: 2rem;
+  }
+
+  .tracking-lookup-form {
+    flex-direction: row;
+  }
+
+  .tracking-details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .tracking-stepper {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.65rem;
+  }
+
+  .tracking-step {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.85rem 0.5rem;
+  }
+}

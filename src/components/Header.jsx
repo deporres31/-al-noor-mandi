@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/useCart';
 import './Header.css';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Menu', href: '#menu' },
+  { label: 'Track Order', href: '#track-order' },
   { label: 'About', href: '#about' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
