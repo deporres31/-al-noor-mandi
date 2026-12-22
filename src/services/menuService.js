@@ -1,4 +1,5 @@
 import { MENU_CATEGORIES, MENU_ITEMS } from '../data/menuData';
+import { emitSyncEvent } from './notificationService';
 
 export const MENU_STORAGE_KEY = 'al-noor-mandi-menu-v1';
 
@@ -26,6 +27,7 @@ function normalizeMenuItem(item) {
 function writeMenuSafely(items) {
   try {
     localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(items));
+    emitSyncEvent(MENU_STORAGE_KEY);
     return true;
   } catch {
     return false;

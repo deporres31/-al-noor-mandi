@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
+import { useCrossTabSync } from '../../hooks/useCrossTabSync';
 import {
   addMenuItem,
   deleteMenuItem,
   getMenuItems,
+  MENU_STORAGE_KEY,
   toggleMenuItemAvailability,
   updateMenuItem,
 } from '../../services/menuService';
@@ -11,8 +13,10 @@ import {
   aggregateCustomersFromOrders,
   computeOrderOverview,
 } from '../../utils/adminStats';
+import { ORDERS_STORAGE_KEY } from '../../utils/orderUtils';
 import AdminCustomers from './AdminCustomers';
 import AdminMenu from './AdminMenu';
+import AdminNotificationCenter from './AdminNotificationCenter';
 import AdminOrders from './AdminOrders';
 import AdminOverview from './AdminOverview';
 import './AdminDashboard.css';
@@ -30,6 +34,15 @@ export default function AdminDashboard({ onNavigateHome }) {
   const [orders, setOrders] = useState(() => getAllDemoOrders());
   const [menuItems, setMenuItems] = useState(() => getMenuItems());
   const [selectedOrderId, setSelectedOrderId] = useState(() => orders[0]?.id || null);
+
+  useCrossTabSync([ORDERS_STORAGE_KEY, MENU_STORAGE_KEY], (changedKey) => {
+    if (!changedKey || changedKey === ORDERS_STORAGE_KEY) {
+      setOrders(getAllDemoOrders());
+    }
+    if (!changedKey || changedKey === MENU_STORAGE_KEY) {
+      setMenuItems(getMenuItems());
+    }
+  });
 
   const overview = useMemo(() => computeOrderOverview(orders), [orders]);
   const customers = useMemo(() => aggregateCustomersFromOrders(orders), [orders]);
@@ -113,16 +126,19 @@ export default function AdminDashboard({ onNavigateHome }) {
             </div>
           </div>
 
-          <a
-            href="/"
-            className="admin-topbar-home"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateHome();
-            }}
-          >
-            View Storefront
-          </a>
+          <div className="admin-topbar-right">
+            <AdminNotificationCenter onSelectOrder={handleSelectOrderFromElsewhere} />
+            <a
+              href="/"
+              className="admin-topbar-home"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHome();
+              }}
+            >
+              View Storefront
+            </a>
+          </div>
         </header>
 
         {mobileNavOpen && (

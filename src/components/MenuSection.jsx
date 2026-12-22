@@ -1,14 +1,19 @@
 import { useMemo, useState } from 'react';
 import { MENU_CATEGORIES } from '../data/menuData';
-import { getMenuItems } from '../services/menuService';
+import { useCrossTabSync } from '../hooks/useCrossTabSync';
+import { getMenuItems, MENU_STORAGE_KEY } from '../services/menuService';
 import { useCart } from '../context/useCart';
 import './MenuSection.css';
 
 export default function MenuSection() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [menuItems] = useState(() => getMenuItems());
+  const [menuItems, setMenuItems] = useState(() => getMenuItems());
   const { items, addItem, updateQuantity } = useCart();
+
+  useCrossTabSync([MENU_STORAGE_KEY], () => {
+    setMenuItems(getMenuItems());
+  });
 
   const filteredItems = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();

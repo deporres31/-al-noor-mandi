@@ -1,15 +1,19 @@
 import { useState } from 'react';
+import { useCrossTabSync } from '../hooks/useCrossTabSync';
 import {
   getAllDemoOrders,
   getDemoOrderById,
   updateDemoOrderStatus,
 } from '../services/orderService';
 import {
+  formatOrderTimestamp,
   getNextProgressStatus,
   getProgressSteps,
   getStatusMeta,
+  getStepDisplayLabel,
   maskMobileNumber,
 } from '../utils/orderStatus';
+import { ORDERS_STORAGE_KEY } from '../utils/orderUtils';
 import './OrderTrackingSection.css';
 
 export default function OrderTrackingSection({ selectedOrderId }) {
@@ -19,6 +23,16 @@ export default function OrderTrackingSection({ selectedOrderId }) {
   );
   const [lookupError, setLookupError] = useState('');
   const [recentOrders, setRecentOrders] = useState(() => getAllDemoOrders().slice(0, 4));
+
+  useCrossTabSync([ORDERS_STORAGE_KEY], () => {
+    setRecentOrders(getAllDemoOrders().slice(0, 4));
+    if (activeOrder?.id) {
+      const refreshed = getDemoOrderById(activeOrder.id);
+      if (refreshed) {
+        setActiveOrder(refreshed);
+      }
+    }
+  });
 
   const handleLookup = (e) => {
     e.preventDefault();
@@ -54,7 +68,9 @@ export default function OrderTrackingSection({ selectedOrderId }) {
 
   const handleSimulateStatus = (nextStatus) => {
     if (!activeOrder || !nextStatus) return;
-    const updated = updateDemoOrderStatus(activeOrder.id, nextStatus);
+    const updated = updateDemoOrderStatus(activeOrder.id, nextStatus, {
+      actor: 'Demo Preview',
+    });
     if (updated) {
       setActiveOrder(updated);
       setRecentOrders(getAllDemoOrders().slice(0, 4));
@@ -199,6 +215,16 @@ export default function OrderTrackingSection({ selectedOrderId }) {
                         <span>{activeOrder.tableNumber}</span>
                       </div>
                     )}
+                    {activeOrder.specialInstructions && (
+                      <div className="tracking-info-row tracking-info-row--stack">
+                        <span>Special Instructions</span>
+                        <span>{activeOrder.specialInstructions}</span>
+                      </div>
+                    )}
+                    <div className="tracking-info-row">
+                      <span>Last Updated</span>
+                      <span>{formatOrderTimestamp(activeOrder.updatedAt)}</span>
+                    </div>
                   </div>
                 </div>
 
@@ -230,6 +256,30 @@ export default function OrderTrackingSection({ selectedOrderId }) {
                   </div>
                 </div>
               </div>
+
+              {Array.isArray(activeOrder.statusHistory) && activeOrder.statusHistory.length > 0 && (
+                <div className="tracking-info-box">
+                  <h4 className="tracking-box-title">Status History</h4>
+                  <ol className="tracking-history-list">
+                    {activeOrder.statusHistory.map((entry, idx) => (
+                      <li key={`${entry.status}-${entry.timestamp}-${idx}`} className="tracking-history-item">
+                        <span className="tracking-history-dot" aria-hidden="true" />
+                        <div className="tracking-history-body">
+                          <div className="tracking-history-top">
+                            <strong>
+                              {getStepDisplayLabel(entry.status, activeOrder.orderType)}
+                            </strong>
+                            <span>{formatOrderTimestamp(entry.timestamp)}</span>
+                          </div>
+                          {entry.note && (
+                            <p className="tracking-history-note">{entry.note}</p>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
 
               <div className="tracking-footer-bar">
                 <a href="#menu" className="btn btn-outline">

@@ -47,7 +47,7 @@ export default function App() {
 
   return (
     <CartProvider>
-      <Header />
+      <Header onTrackOrder={handleTrackOrder} />
       <main>
         <Hero />
         <MenuSection />

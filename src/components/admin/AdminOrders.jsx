@@ -1,6 +1,12 @@
 import { useMemo, useState } from 'react';
 import { getAllowedAdminActions } from '../../utils/adminStats';
-import { ALL_ORDER_STATUSES, getStatusMeta, maskMobileNumber } from '../../utils/orderStatus';
+import {
+  ALL_ORDER_STATUSES,
+  formatOrderTimestamp,
+  getStatusMeta,
+  getStepDisplayLabel,
+  maskMobileNumber,
+} from '../../utils/orderStatus';
 
 export default function AdminOrders({
   orders,
@@ -190,10 +196,20 @@ export default function AdminOrders({
                   <span>Order Type</span>
                   <strong>{activeOrder.orderType}</strong>
                 </div>
+                <div>
+                  <span>Placed</span>
+                  <strong>{formatOrderTimestamp(activeOrder.createdAt)}</strong>
+                </div>
                 {activeOrder.tableNumber && (
                   <div>
                     <span>Table</span>
                     <strong>{activeOrder.tableNumber}</strong>
+                  </div>
+                )}
+                {activeOrder.deliveryAddress && (
+                  <div className="admin-detail-full">
+                    <span>Delivery Area / Address</span>
+                    <strong>{activeOrder.deliveryAddress}</strong>
                   </div>
                 )}
                 {activeOrder.specialInstructions && (
@@ -231,6 +247,28 @@ export default function AdminOrders({
                   </div>
                 </div>
               </div>
+
+              {Array.isArray(activeOrder.statusHistory) && activeOrder.statusHistory.length > 0 && (
+                <div className="admin-detail-history">
+                  <h4>Status History</h4>
+                  <ol className="admin-history-list">
+                    {activeOrder.statusHistory.map((entry, idx) => (
+                      <li key={`${entry.status}-${entry.timestamp}-${idx}`}>
+                        <div className="admin-history-top">
+                          <strong>
+                            {getStepDisplayLabel(entry.status, activeOrder.orderType)}
+                          </strong>
+                          <span>{formatOrderTimestamp(entry.timestamp)}</span>
+                        </div>
+                        <p>
+                          {entry.actor}
+                          {entry.note ? ` — ${entry.note}` : ''}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
 
               <div className="admin-detail-actions">
                 <h4>Update Order Status</h4>

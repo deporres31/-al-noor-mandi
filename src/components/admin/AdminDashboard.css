@@ -115,6 +115,12 @@
   gap: 0.9rem;
 }
 
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .admin-mobile-toggle {
   width: 40px;
   height: 40px;
@@ -527,12 +533,54 @@
 }
 
 .admin-detail-items h4,
-.admin-detail-actions h4 {
+.admin-detail-actions h4,
+.admin-detail-history h4 {
   font-size: 0.84rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--cream-muted);
   margin-bottom: 0.55rem;
+}
+
+.admin-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-charcoal);
+}
+
+.admin-history-list li {
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-history-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.admin-history-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.admin-history-top strong {
+  color: var(--gold-light);
+}
+
+.admin-history-top span {
+  font-size: 0.74rem;
+  color: var(--cream-muted);
+}
+
+.admin-history-list p {
+  font-size: 0.78rem;
+  color: var(--cream-secondary);
+  margin-top: 0.15rem;
 }
 
 .admin-detail-items ul {

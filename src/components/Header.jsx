@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useCart } from '../context/useCart';
+import CustomerNotifications from './CustomerNotifications';
 import './Header.css';
 
 const NAV_LINKS = [
@@ -11,7 +12,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Header() {
+export default function Header({ onTrackOrder }) {
   const { itemCount, openCart } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -64,6 +65,8 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
+          <CustomerNotifications onTrackOrder={onTrackOrder} />
+
           <button
             type="button"
             className="cart-trigger"

@@ -10,6 +10,25 @@ export const TERMINAL_STATUSES = ['Rejected', 'Cancelled'];
 
 export const ALL_ORDER_STATUSES = [...PROGRESS_STATUSES, ...TERMINAL_STATUSES];
 
+const ALLOWED_TRANSITIONS = {
+  'Order Placed': ['Accepted', 'Rejected', 'Cancelled'],
+  Accepted: ['Preparing', 'Cancelled'],
+  Preparing: ['Ready for Pickup / Out for Delivery', 'Cancelled'],
+  'Ready for Pickup / Out for Delivery': ['Completed', 'Cancelled'],
+  Completed: [],
+  Rejected: [],
+  Cancelled: [],
+};
+
+/**
+ * Checks whether moving from currentStatus to nextStatus is valid.
+ */
+export function isValidStatusTransition(currentStatus, nextStatus) {
+  if (!ALL_ORDER_STATUSES.includes(nextStatus)) return false;
+  const allowed = ALLOWED_TRANSITIONS[currentStatus] || [];
+  return allowed.includes(nextStatus);
+}
+
 /**
  * Returns a context-aware label for step 4 based on orderType.
  */
@@ -99,4 +118,17 @@ export function maskMobileNumber(mobile) {
   const digits = String(mobile || '').replace(/\D/g, '');
   if (digits.length < 4) return '••••••';
   return `••••••${digits.slice(-4)}`;
+}
+
+/**
+ * Formats an ISO timestamp for display in order details and timelines.
+ */
+export function formatOrderTimestamp(isoString) {
+  if (!isoString) return '—';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return '—';
+  return date.toLocaleString('en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
 }
